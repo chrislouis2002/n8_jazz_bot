@@ -44,6 +44,8 @@ const path = __importStar(require("node:path"));
 const videoProcessor_1 = require("./videoProcessor");
 const highlightWorkflow_1 = require("./highlightWorkflow");
 const videoDownloader_1 = require("./videoDownloader");
+const node_crypto_1 = require("node:crypto");
+const webWorkflow_1 = require("./webWorkflow");
 const PORT = process.env.PORT || 3000;
 const app = (0, express_1.default)();
 const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
@@ -95,9 +97,9 @@ function formatVideoReport(videoInfo) {
     ].join("\n");
 }
 app.use(express_1.default.json());
-// Test route
-app.get("/", (req, res) => {
-    res.send("Hello World!");
+// Website home page
+app.get("/", (_req, res) => {
+    res.sendFile(path.join(process.cwd(), "public", "index.html"));
 });
 // Telegram webhook
 app.post("/webhook", (req, res) => {
@@ -287,6 +289,156 @@ app.post("/process-telegram-video", async (req, res) => {
         return res.status(500).json({
             success: false,
             error: "Could not download the Telegram video",
+        });
+    }
+});
+// Website demo sessions. Set WEB_DEMO_PASSWORD in .env before using the website.
+const webSessions = new Map();
+const WEB_SESSION_LIFETIME = 12 * 60 * 60 * 1000;
+function webSessionValid(req) {
+    const header = req.headers.authorization || "";
+    if (!header.startsWith("Bearer "))
+        return false;
+    const token = header.slice(7);
+    const expires = webSessions.get(token);
+    if (!expires || expires < Date.now()) {
+        webSessions.delete(token);
+        return false;
+    }
+    return true;
+}
+function requireWebSession(req, res, next) {
+    if (!webSessionValid(req)) {
+        res.status(401).json({ success: false, error: "Please sign in again." });
+        return;
+    }
+    next();
+}
+// Website login
+app.post("/api/login", (req, res) => {
+    const expected = process.env.WEB_DEMO_PASSWORD;
+    const supplied = req.body?.password;
+    if (!expected) {
+        return res.status(503).json({
+            success: false,
+            error: "Website access is not configured yet. Set WEB_DEMO_PASSWORD in .env.",
+        });
+    }
+    if (typeof supplied !== "string") {
+        return res.status(401).json({ success: false, error: "Incorrect password." });
+    }
+    const expectedBuffer = Buffer.from(expected);
+    const suppliedBuffer = Buffer.from(supplied);
+    if (expectedBuffer.length !== suppliedBuffer.length ||
+        !(0, node_crypto_1.timingSafeEqual)(expectedBuffer, suppliedBuffer)) {
+        return res.status(401).json({ success: false, error: "Incorrect password." });
+    }
+    const token = (0, node_crypto_1.randomBytes)(32).toString("hex");
+    webSessions.set(token, Date.now() + WEB_SESSION_LIFETIME);
+    return res.json({
+        success: true,
+        token,
+        expiresIn: WEB_SESSION_LIFETIME,
+    });
+});
+// Start processing a video link
+app.post("/api/process-link", requireWebSession, (req, res) => {
+    const url = req.body?.url;
+    if (typeof url !== "string" || !url.trim()) {
+        return res.status(400).json({ success: false, error: "Enter a video link." });
+    }
+    const job = (0, webWorkflow_1.startWebLinkJob)(url.trim());
+    return res.status(202).json({ success: true, job });
+});
+// Create a chunked upload
+app.post("/api/uploads/init", requireWebSession, async (req, res) => {
+    try {
+        const filename = req.body?.filename;
+        const size = req.body?.size;
+        if (typeof filename !== "string" || typeof size !== "number") {
+            return res.status(400).json({ success: false, error: "Invalid upload details." });
+        }
+        const upload = await (0, webWorkflow_1.createWebUpload)(filename, size);
+        return res.status(201).json({ success: true, ...upload });
+    }
+    catch (error) {
+        return res.status(400).json({
+            success: false,
+            error: error instanceof Error ? error.message : String(error),
+        });
+    }
+});
+// Receive one 16 MB upload chunk at a time
+app.put("/api/uploads/:id/:part", requireWebSession, express_1.default.raw({ type: "application/octet-stream", limit: "17mb" }), async (req, res) => {
+    try {
+        const part = Number(req.params.part);
+        if (!Buffer.isBuffer(req.body)) {
+            return res.status(400).json({ success: false, error: "Upload chunk is missing." });
+        }
+        await (0, webWorkflow_1.saveWebUploadChunk)(String(req.params.id ?? ""), part, req.body);
+        return res.json({ success: true, received: part });
+    }
+    catch (error) {
+        return res.status(400).json({
+            success: false,
+            error: error instanceof Error ? error.message : String(error),
+        });
+    }
+});
+// Finish upload and begin AI processing
+app.post("/api/uploads/:id/complete", requireWebSession, async (req, res) => {
+    try {
+        const filePath = await (0, webWorkflow_1.finishWebUpload)(String(req.params.id ?? ""));
+        const job = (0, webWorkflow_1.startWebFileJob)(filePath, path.basename(filePath));
+        return res.status(202).json({ success: true, job });
+    }
+    catch (error) {
+        return res.status(400).json({
+            success: false,
+            error: error instanceof Error ? error.message : String(error),
+        });
+    }
+});
+// Read processing status and generated highlights
+app.get("/api/jobs/:id", requireWebSession, (req, res) => {
+    const job = (0, webWorkflow_1.getWebJob)(String(req.params.id ?? ""));
+    if (!job) {
+        return res.status(404).json({ success: false, error: "Job not found." });
+    }
+    return res.json({ success: true, job });
+});
+// Preview an individual generated clip
+app.get("/api/jobs/:id/highlights/:index/video", requireWebSession, (req, res) => {
+    const index = Number(req.params.index);
+    const filePath = (0, webWorkflow_1.getWebHighlightPath)(String(req.params.id ?? ""), index);
+    if (!filePath) {
+        return res.status(404).json({ success: false, error: "Clip not found." });
+    }
+    return res.sendFile(path.resolve(filePath));
+});
+// Approve and privately upload a highlight to YouTube
+app.post("/api/jobs/:id/highlights/:index/approve", requireWebSession, async (req, res) => {
+    try {
+        const videoUrl = await (0, webWorkflow_1.approveWebHighlight)(String(req.params.id ?? ""), Number(req.params.index));
+        return res.json({ success: true, videoUrl });
+    }
+    catch (error) {
+        return res.status(400).json({
+            success: false,
+            error: error instanceof Error ? error.message : String(error),
+        });
+    }
+});
+// Skip a highlight
+app.post("/api/jobs/:id/highlights/:index/skip", requireWebSession, (req, res) => {
+    try {
+        (0, webWorkflow_1.skipWebHighlight)(String(req.params.id ?? ""), Number(req.params.index));
+        return res.json({ success: true });
+    }
+    catch (error) {
+        return res.status(400).json({
+            success: false,
+            error: error instanceof Error ? error.message : String(error),
         });
     }
 });

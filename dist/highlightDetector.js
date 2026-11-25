@@ -37,7 +37,31 @@ exports.detectHighlights = detectHighlights;
 const genai_1 = require("@google/genai");
 const fs = __importStar(require("node:fs"));
 const path = __importStar(require("node:path"));
-async function detectHighlights(inputPath, durationSeconds) {
+const localHighlightDetector_1 = require("./localHighlightDetector");
+async function withGeminiRetries(operation) {
+    const delays = [2000, 4000, 8000];
+    for (let attempt = 0;; attempt++) {
+        try {
+            return await operation();
+        }
+        catch (error) {
+            const details = error;
+            const status = Number(details?.status ?? details?.statusCode);
+            const message = error instanceof Error
+                ? error.message
+                : String(error);
+            const retryable = [429, 500, 502, 503, 504].includes(status) ||
+                /429|500|502|503|504|UNAVAILABLE|RESOURCE_EXHAUSTED|INTERNAL|DEADLINE_EXCEEDED|ECONNRESET|ETIMEDOUT/i.test(message);
+            if (!retryable || attempt >= delays.length) {
+                throw error;
+            }
+            const waitMs = delays[attempt];
+            console.warn(`Gemini temporarily unavailable. Retry ${attempt + 1}/${delays.length} in ${waitMs / 1000}s.`);
+            await new Promise(resolve => setTimeout(resolve, waitMs));
+        }
+    }
+}
+async function detectGeminiHighlights(inputPath, durationSeconds) {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
         throw new Error("GEMINI_API_KEY is missing from .env");
@@ -58,21 +82,38 @@ async function detectHighlights(inputPath, durationSeconds) {
     if (!videoFile.uri || !videoFile.mimeType) {
         throw new Error("Gemini upload returned an invalid file reference");
     }
+    const videoFileUri = videoFile.uri;
+    const videoMimeType = videoFile.mimeType;
+    if (!videoFile.name) {
+        throw new Error("Gemini upload did not return a file name");
+    }
+    console.log("Waiting for Gemini to finish processing the video...");
+    let fileStatus = videoFile;
+    const processingDeadline = Date.now() + 120_000;
+    while (fileStatus.state !== genai_1.FileState.ACTIVE) {
+        if (fileStatus.state === genai_1.FileState.FAILED) {
+            throw new Error(`Gemini video processing failed: ${fileStatus.error?.message || "Unknown error"}`);
+        }
+        if (Date.now() >= processingDeadline) {
+            throw new Error("Gemini video processing timed out after 2 minutes");
+        }
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        fileStatus = await withGeminiRetries(() => ai.files.get({ name: videoFile.name }));
+    }
+    console.log("Gemini video is ready.");
     console.log("Finding the best highlights...");
-    const result = await ai.models.generateContent({
-        model: "gemini-3.5-flash-lite",
-        contents: [
-            {
-                role: "user",
-                parts: [
-                    {
-                        fileData: {
-                            fileUri: videoFile.uri,
-                            mimeType: videoFile.mimeType,
-                        },
+    const requestContents = [
+        {
+            role: "user",
+            parts: [
+                {
+                    fileData: {
+                        fileUri: videoFileUri,
+                        mimeType: videoMimeType,
                     },
-                    {
-                        text: `Act as a careful professional short-form video editor.
+                },
+                {
+                    text: `Act as a careful professional short-form video editor.
 
 
 Analyse the entire video and identify genuinely worthwhile standalone highlights.
@@ -109,10 +150,19 @@ Return ONLY valid JSON in this format:
 Timestamps must be seconds from the beginning of the original video.
 The video duration is ${durationSeconds} seconds.
 Never invent events or timestamps.`
-                    },
-                ],
-            },
-        ],
+                },
+            ],
+        },
+    ];
+    const result = await withGeminiRetries(() => ai.models.generateContent({
+        model: "gemini-3.8-flash",
+        contents: requestContents,
+    })).catch(async (primaryError) => {
+        console.warn("Gemini 3.8 Flash failed after retries. Trying Gemini 3.5 Flash-Lite fallback.", primaryError instanceof Error ? primaryError.message : String(primaryError));
+        return withGeminiRetries(() => ai.models.generateContent({
+            model: "gemini-3.5-flash-lite",
+            contents: requestContents,
+        }));
     });
     const responseText = result.text?.trim();
     if (!responseText) {
@@ -174,5 +224,32 @@ Never invent events or timestamps.`
     }
     console.log(`Validated ${clips.length} highlight(s).`);
     return clips;
+}
+/**
+ * Try Gemini first. If Gemini is unavailable, use the free local FFmpeg
+ * scene-detection fallback. Input validation remains mandatory.
+ */
+async function detectHighlights(inputPath, durationSeconds) {
+    const videoPath = path.resolve(inputPath);
+    if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) {
+        throw new Error("Video duration is invalid");
+    }
+    if (!fs.existsSync(videoPath)) {
+        throw new Error("Video file not found");
+    }
+    const stats = fs.statSync(videoPath);
+    if (!stats.isFile() || stats.size <= 0) {
+        throw new Error("Video file is empty or invalid");
+    }
+    try {
+        return await detectGeminiHighlights(videoPath, durationSeconds);
+    }
+    catch (error) {
+        const message = error instanceof Error
+            ? error.message
+            : String(error);
+        console.warn("Gemini detection unavailable. Switching to local FFmpeg fallback:", message);
+        return await (0, localHighlightDetector_1.detectLocalHighlights)(videoPath, durationSeconds);
+    }
 }
 //# sourceMappingURL=highlightDetector.js.map

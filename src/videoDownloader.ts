@@ -11,12 +11,9 @@ import { inspectVideo, VideoInfo } from "./videoProcessor";
 const execFileAsync = promisify(execFile);
 
 
-const YTDLP_PATH = path.join(
-    process.cwd(),
-    "tools",
-    "bin",
-    "yt-dlp"
-);
+const YTDLP_PATH = path.join(process.cwd(), "tools", "bin", "yt-dlp");
+const FFMPEG_PATH = path.join(process.cwd(), "tools", "bin", "ffmpeg");
+const NODE_PATH = "/Users/chrislouis/.nvm/versions/node/v22.19.0/bin/node";
 
 
 const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
@@ -170,7 +167,8 @@ async function validateVideoUrl(value: string): Promise<URL> {
 
 
 export async function downloadAndInspectVideo(
-    videoUrl: string
+    videoUrl: string,
+    maxBytes: number = MAX_VIDEO_BYTES
 ): Promise<VideoInfo> {
     const url = await validateVideoUrl(videoUrl);
 
@@ -189,8 +187,9 @@ export async function downloadAndInspectVideo(
         await execFileAsync(
             YTDLP_PATH,
             [
-                "--proxy",
-                "",
+                "--js-runtimes", `node:${NODE_PATH}`,
+                "--ffmpeg-location", FFMPEG_PATH,
+                "--force-ipv4",
                 "--no-playlist",
                 "--no-part",
                 "--no-progress",
@@ -202,7 +201,7 @@ export async function downloadAndInspectVideo(
                 "--socket-timeout", "30",
                 "--retries", "1",
                 "--fragment-retries", "1",
-                "--max-filesize", "20M",
+                "--max-filesize", `${Math.ceil(maxBytes / (1024 * 1024))}M`,
                 "--format", "best[ext=mp4]/best",
                 "--output", path.join(downloadDir, "source.%(ext)s"),
                 url.toString(),
@@ -246,8 +245,8 @@ export async function downloadAndInspectVideo(
         }
 
 
-        if (stats.size > MAX_VIDEO_BYTES) {
-            throw new Error("Downloaded video exceeds the 20 MB limit");
+        if (stats.size > maxBytes) {
+            throw new Error(`Downloaded video exceeds the ${Math.round(maxBytes / (1024 * 1024))} MB limit`);
         }
 
 

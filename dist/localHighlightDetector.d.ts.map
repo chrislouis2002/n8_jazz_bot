@@ -1,0 +1,1 @@
+{"version":3,"file":"localHighlightDetector.d.ts","sourceRoot":"","sources":["../src/localHighlightDetector.ts"],"names":[],"mappings":"AAiBA,MAAM,WAAW,mBAAmB;IAChC,aAAa,EAAE,MAAM,CAAC;IACtB,WAAW,EAAE,MAAM,CAAC;IACpB,MAAM,EAAE,MAAM,CAAC;IACf,eAAe,EAAE,MAAM,CAAC;CAC3B;AA6BD,wBAAsB,qBAAqB,CACvC,SAAS,EAAE,MAAM,EACjB,eAAe,EAAE,MAAM,GACxB,OAAO,CAAC,mBAAmB,EAAE,CAAC,CA6KhC"}

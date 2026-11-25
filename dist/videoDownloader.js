@@ -44,6 +44,8 @@ const node_util_1 = require("node:util");
 const videoProcessor_1 = require("./videoProcessor");
 const execFileAsync = (0, node_util_1.promisify)(node_child_process_1.execFile);
 const YTDLP_PATH = path.join(process.cwd(), "tools", "bin", "yt-dlp");
+const FFMPEG_PATH = path.join(process.cwd(), "tools", "bin", "ffmpeg");
+const NODE_PATH = "/Users/chrislouis/.nvm/versions/node/v22.19.0/bin/node";
 const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
 const DOWNLOAD_TIMEOUT_MS = 15 * 60 * 1000;
 function isPublicAddress(address) {
@@ -139,15 +141,16 @@ async function validateVideoUrl(value) {
     }
     return url;
 }
-async function downloadAndInspectVideo(videoUrl) {
+async function downloadAndInspectVideo(videoUrl, maxBytes = MAX_VIDEO_BYTES) {
     const url = await validateVideoUrl(videoUrl);
     const uploadsRoot = path.join(process.cwd(), "uploads");
     const downloadDir = path.join(uploadsRoot, `video-link-${(0, node_crypto_1.randomUUID)()}`);
     await fs.mkdir(downloadDir, { recursive: true });
     try {
         await execFileAsync(YTDLP_PATH, [
-            "--proxy",
-            "",
+            "--js-runtimes", `node:${NODE_PATH}`,
+            "--ffmpeg-location", FFMPEG_PATH,
+            "--force-ipv4",
             "--no-playlist",
             "--no-part",
             "--no-progress",
@@ -159,7 +162,7 @@ async function downloadAndInspectVideo(videoUrl) {
             "--socket-timeout", "30",
             "--retries", "1",
             "--fragment-retries", "1",
-            "--max-filesize", "20M",
+            "--max-filesize", `${Math.ceil(maxBytes / (1024 * 1024))}M`,
             "--format", "best[ext=mp4]/best",
             "--output", path.join(downloadDir, "source.%(ext)s"),
             url.toString(),
@@ -183,8 +186,8 @@ async function downloadAndInspectVideo(videoUrl) {
         if (!stats.isFile() || stats.size <= 0) {
             throw new Error("Downloaded video is empty or invalid");
         }
-        if (stats.size > MAX_VIDEO_BYTES) {
-            throw new Error("Downloaded video exceeds the 20 MB limit");
+        if (stats.size > maxBytes) {
+            throw new Error(`Downloaded video exceeds the ${Math.round(maxBytes / (1024 * 1024))} MB limit`);
         }
         return await (0, videoProcessor_1.inspectVideo)(filePath);
     }
