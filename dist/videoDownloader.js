@@ -163,7 +163,8 @@ async function downloadAndInspectVideo(videoUrl, maxBytes = MAX_VIDEO_BYTES) {
             "--retries", "1",
             "--fragment-retries", "1",
             "--max-filesize", `${Math.ceil(maxBytes / (1024 * 1024))}M`,
-            "--format", "best[ext=mp4]/best",
+            "--format", "bv*[ext=mp4]+ba[ext=m4a]/bv*+ba/b",
+            "--merge-output-format", "mp4",
             "--output", path.join(downloadDir, "source.%(ext)s"),
             url.toString(),
         ], {

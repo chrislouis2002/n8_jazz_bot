@@ -3046,3 +3046,2188 @@ Validated 1 highlight(s).
 Formatting highlight 1 of 1...
 Highlight prepared: /Users/chrislouis/n8_bot/uploads/telegram-OrO9dk/ai-processing/b4fa2ba6-e936-48af-b027-46ce62f2d374/youtube-shorts/short-01.mp4
 Telegram webhook received: Non-text update
+Telegram webhook received: /start
+Incoming Telegram message: /start
+Telegram webhook received: Video upload
+Incoming Telegram message: Non-text message
+Telegram webhook received: /start
+Incoming Telegram message: /start
+Telegram webhook received: Video upload
+Incoming Telegram message: Non-text message
+Telegram webhook received: Video upload
+Incoming Telegram message: Non-text message
+Telegram webhook received: /mode
+Incoming Telegram message: /mode
+Telegram webhook received: Non-text update
+Telegram webhook received: Video upload
+Incoming Telegram message: Non-text message
+Message successfully forwarded to n8n!
+Telegram video downloaded: /Users/chrislouis/n8_bot/uploads/telegram-8XxLIA/file_4.mp4
+Telegram video metadata: {
+  filePath: '/Users/chrislouis/n8_bot/uploads/telegram-8XxLIA/file_4.mp4',
+  width: 1024,
+  height: 576,
+  orientation: 'horizontal',
+  durationSeconds: 29.187483,
+  frameRate: 25,
+  videoCodec: 'h264',
+  fileSizeBytes: 1951591
+}
+Starting AI highlight detection...
+Uploading video to Gemini...
+Finding the best highlights...
+Validated 1 highlight(s).
+Formatting highlight 1 of 1...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/telegram-8XxLIA/ai-processing/02f41c62-8258-466f-b8e9-9db4432aa7cd/youtube-shorts/short-01.mp4
+Telegram webhook received: Non-text update
+Telegram webhook received: Non-text update
+Telegram webhook received: Non-text update
+Telegram webhook received: Non-text update
+Telegram webhook received: Video upload
+Incoming Telegram message: Non-text message
+Message successfully forwarded to n8n!
+Telegram video downloaded: /Users/chrislouis/n8_bot/uploads/telegram-YYL6eb/file_4.mp4
+Telegram video metadata: {
+  filePath: '/Users/chrislouis/n8_bot/uploads/telegram-YYL6eb/file_4.mp4',
+  width: 1024,
+  height: 576,
+  orientation: 'horizontal',
+  durationSeconds: 29.187483,
+  frameRate: 25,
+  videoCodec: 'h264',
+  fileSizeBytes: 1951591
+}
+Starting AI highlight detection...
+Uploading video to Gemini...
+Finding the best highlights...
+Validated 1 highlight(s).
+Formatting highlight 1 of 1...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/telegram-YYL6eb/ai-processing/60ea5b46-3431-44ca-a72f-b0c22808770d/youtube-shorts/short-01.mp4
+Telegram webhook received: Non-text update
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Starting AI highlight detection...
+Uploading video to Gemini...
+Server is running on port 3000
+Telegram webhook already registered!
+Finding the best highlights...
+Server is running on port 3000
+Telegram webhook already registered!
+Validated 1 highlight(s).
+Formatting highlight 1 of 1...
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-5ad642ea-1db2-48df-aa0e-c2b2fac5b09e/ai-processing/764e3d13-8923-42f9-9a98-4d3a77dfcdd5/youtube-shorts/short-01.mp4
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Starting AI highlight detection...
+Uploading video to Gemini...
+Telegram webhook received: /start
+Incoming Telegram message: /start
+Telegram webhook received: Video upload
+Incoming Telegram message: Non-text message
+Message successfully forwarded to n8n!
+Telegram video downloaded: /Users/chrislouis/n8_bot/uploads/telegram-ByI8Cj/file_4.mp4
+Telegram video metadata: {
+  filePath: '/Users/chrislouis/n8_bot/uploads/telegram-ByI8Cj/file_4.mp4',
+  width: 1024,
+  height: 576,
+  orientation: 'horizontal',
+  durationSeconds: 29.187483,
+  frameRate: 25,
+  videoCodec: 'h264',
+  fileSizeBytes: 1951591
+}
+Starting AI highlight detection...
+Uploading video to Gemini...
+Finding the best highlights...
+Validated 1 highlight(s).
+Formatting highlight 1 of 1...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/telegram-ByI8Cj/ai-processing/4653984f-f2af-401f-b39a-78639a8cee22/youtube-shorts/short-01.mp4
+Finding the best highlights...
+Telegram webhook received: Non-text update
+Starting AI highlight detection...
+Uploading video to Gemini...
+Finding the best highlights...
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Starting AI highlight detection...
+Uploading video to Gemini...
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Finding the best highlights...
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Starting AI highlight detection...
+Uploading video to Gemini...
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Finding the best highlights...
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Starting AI highlight detection...
+Uploading video to Gemini...
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Finding the best highlights...
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Starting AI highlight detection...
+Uploading video to Gemini...
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Starting AI highlight detection...
+Uploading video to Gemini...
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Waiting for Gemini to finish processing the video...
+Telegram webhook already registered!
+Gemini video is ready.
+Finding the best highlights...
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Starting AI highlight detection...
+Uploading video to Gemini...
+Server is running on port 3000
+Telegram webhook already registered!
+Waiting for Gemini to finish processing the video...
+Gemini video is ready.
+Finding the best highlights...
+Server is running on port 3000
+Validated 0 highlight(s).
+No worthwhile highlights were detected.
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Starting AI highlight detection...
+Uploading video to Gemini...
+Waiting for Gemini to finish processing the video...
+Gemini video is ready.
+Finding the best highlights...
+Validated 0 highlight(s).
+No worthwhile highlights were detected.
+Server is running on port 3000
+Server is running on port 3000
+Starting AI highlight detection...
+Uploading video to Gemini...
+Telegram webhook already registered!
+Waiting for Gemini to finish processing the video...
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Gemini video is ready.
+Finding the best highlights...
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Server is running on port 3000
+Telegram webhook already registered!
+Starting AI highlight detection...
+Uploading video to Gemini...
+Waiting for Gemini to finish processing the video...
+Gemini video is ready.
+Finding the best highlights...
+Starting AI highlight detection...
+Uploading video to Gemini...
+Waiting for Gemini to finish processing the video...
+Gemini video is ready.
+Finding the best highlights...
+Server is running on port 3000
+Telegram webhook already registered!
+Starting AI highlight detection...
+Uploading video to Gemini...
+Waiting for Gemini to finish processing the video...
+Gemini video is ready.
+Finding the best highlights...
+Starting free local FFmpeg scene detection...
+Local fallback detected 86 scene changes, grouped them into 15 clusters, and selected 8 candidate clip(s).
+Telegram webhook received: /help
+Incoming Telegram message: /help
+Formatting highlight 1 of 8...
+Telegram webhook received: Video upload
+Incoming Telegram message: Non-text message
+Message successfully forwarded to n8n!
+Telegram video downloaded: /Users/chrislouis/n8_bot/uploads/telegram-Jg3sOY/file_5.mp4
+Telegram video metadata: {
+  filePath: '/Users/chrislouis/n8_bot/uploads/telegram-Jg3sOY/file_5.mp4',
+  width: 1024,
+  height: 576,
+  orientation: 'horizontal',
+  durationSeconds: 29.187483,
+  frameRate: 25,
+  videoCodec: 'h264',
+  fileSizeBytes: 1951591
+}
+Starting AI highlight detection...
+Uploading video to Gemini...
+Waiting for Gemini to finish processing the video...
+Gemini video is ready.
+Finding the best highlights...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-db501098-e969-41b2-9860-7a5366802ef9/ai-processing/f78ef41c-6311-47c9-9102-41bc80092fae/youtube-shorts/short-01.mp4
+Formatting highlight 2 of 8...
+Validated 1 highlight(s).
+Formatting highlight 1 of 1...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/telegram-Jg3sOY/ai-processing/50864919-77ec-4c54-945e-ecbd822fe5ae/youtube-shorts/short-01.mp4
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-db501098-e969-41b2-9860-7a5366802ef9/ai-processing/f78ef41c-6311-47c9-9102-41bc80092fae/youtube-shorts/short-02.mp4
+Formatting highlight 3 of 8...
+Telegram webhook received: Non-text update
+Telegram webhook received: Non-text update
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-db501098-e969-41b2-9860-7a5366802ef9/ai-processing/f78ef41c-6311-47c9-9102-41bc80092fae/youtube-shorts/short-03.mp4
+Formatting highlight 4 of 8...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-db501098-e969-41b2-9860-7a5366802ef9/ai-processing/f78ef41c-6311-47c9-9102-41bc80092fae/youtube-shorts/short-04.mp4
+Formatting highlight 5 of 8...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-db501098-e969-41b2-9860-7a5366802ef9/ai-processing/f78ef41c-6311-47c9-9102-41bc80092fae/youtube-shorts/short-05.mp4
+Formatting highlight 6 of 8...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-db501098-e969-41b2-9860-7a5366802ef9/ai-processing/f78ef41c-6311-47c9-9102-41bc80092fae/youtube-shorts/short-06.mp4
+Formatting highlight 7 of 8...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-db501098-e969-41b2-9860-7a5366802ef9/ai-processing/f78ef41c-6311-47c9-9102-41bc80092fae/youtube-shorts/short-07.mp4
+Formatting highlight 8 of 8...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-db501098-e969-41b2-9860-7a5366802ef9/ai-processing/f78ef41c-6311-47c9-9102-41bc80092fae/youtube-shorts/short-08.mp4
+Server is running on port 3000
+Telegram webhook already registered!
+Starting AI highlight detection...
+Uploading video to Gemini...
+Waiting for Gemini to finish processing the video...
+Gemini video is ready.
+Finding the best highlights...
+Starting AI highlight detection...
+Uploading video to Gemini...
+Validated 1 highlight(s).
+Formatting highlight 1 of 1...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-1bb4b927-7120-4642-ac56-8fc617ee3a3c/ai-processing/40f23509-fbdb-42fb-97cb-4515325dddb0/youtube-shorts/short-01.mp4
+Waiting for Gemini to finish processing the video...
+Gemini video is ready.
+Finding the best highlights...
+Validated 4 highlight(s).
+Formatting highlight 1 of 4...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-1e014ea5-d4ff-44c1-a1f0-c729dce36ef9/ai-processing/f1b86fdd-400a-4775-8cd9-ab446080ee54/youtube-shorts/short-01.mp4
+Formatting highlight 2 of 4...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-1e014ea5-d4ff-44c1-a1f0-c729dce36ef9/ai-processing/f1b86fdd-400a-4775-8cd9-ab446080ee54/youtube-shorts/short-02.mp4
+Formatting highlight 3 of 4...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-1e014ea5-d4ff-44c1-a1f0-c729dce36ef9/ai-processing/f1b86fdd-400a-4775-8cd9-ab446080ee54/youtube-shorts/short-03.mp4
+Formatting highlight 4 of 4...
+Highlight prepared: /Users/chrislouis/n8_bot/uploads/web-1e014ea5-d4ff-44c1-a1f0-c729dce36ef9/ai-processing/f1b86fdd-400a-4775-8cd9-ab446080ee54/youtube-shorts/short-04.mp4
+Server is running on port 3000
+Telegram webhook already registered!
+Starting AI highlight detection...
+Uploading video to Gemini...
+Waiting for Gemini to finish processing the video...
+Gemini video is ready.
+Finding the best highlights...
+Starting free local FFmpeg scene detection...
+Local fallback detected 17 scene changes, grouped them into 2 clusters, and selected 2 candidate clip(s).
