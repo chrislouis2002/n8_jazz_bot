@@ -1442,3 +1442,9 @@ ssh: connect to host proxy.tunnl.gg port 22: Undefined error: 0
 Pseudo-terminal will not be allocated because stdin is not a terminal.
 client_loop: send disconnect: Broken pipe
 Pseudo-terminal will not be allocated because stdin is not a terminal.
+client_loop: send disconnect: Broken pipe
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+client_loop: send disconnect: Broken pipe
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+client_loop: send disconnect: Broken pipe
+Pseudo-terminal will not be allocated because stdin is not a terminal.
