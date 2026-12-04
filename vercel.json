@@ -8,6 +8,10 @@
   ],
   "routes": [
     {
+      "src": "/api/(.*)",
+      "dest": "https://bfd3f0122082b3.app.lhr.life/api/$1"
+    },
+    {
       "src": "/(.*)",
       "dest": "/public/index.html"
     }
