@@ -59,12 +59,14 @@ function safeFilename(value) {
     const base = path.basename(value).replace(/[^a-zA-Z0-9._-]/g, "_");
     return base.slice(0, 120) || "video.mp4";
 }
-function getWebJob(id) {
-    return jobs.get(id);
+function getWebJob(userId, id) {
+    const job = jobs.get(id);
+    return job?.userId === userId ? job : undefined;
 }
-function createWebJob(sourceName) {
+function createWebJob(userId, sourceName) {
     const job = {
         id: (0, node_crypto_1.randomUUID)(),
+        userId,
         sourceName,
         status: "processing",
         createdAt: new Date().toISOString(),
@@ -89,13 +91,13 @@ async function processFile(job, filePath) {
         console.error("Website video processing failed:", job.error);
     }
 }
-function startWebFileJob(filePath, sourceName) {
-    const job = createWebJob(sourceName);
+function startWebFileJob(userId, filePath, sourceName) {
+    const job = createWebJob(userId, sourceName);
     void processFile(job, filePath);
     return job;
 }
-function startWebLinkJob(url) {
-    const job = createWebJob(url);
+function startWebLinkJob(userId, url) {
+    const job = createWebJob(userId, url);
     void (async () => {
         try {
             const videoInfo = await (0, videoDownloader_1.downloadAndInspectVideo)(url, 2 * 1024 * 1024 * 1024);
@@ -109,8 +111,11 @@ function startWebLinkJob(url) {
     })();
     return job;
 }
-async function approveWebHighlight(jobId, index) {
+async function approveWebHighlight(userId, jobId, index) {
     const job = jobs.get(jobId);
+    if (job?.userId !== userId) {
+        throw new Error("Job not found");
+    }
     const highlight = job?.highlights[index];
     if (!job || !highlight) {
         throw new Error("Highlight not found");
@@ -121,7 +126,7 @@ async function approveWebHighlight(jobId, index) {
     highlight.status = "uploading";
     delete highlight.error;
     try {
-        const result = await (0, youtubeUploader_1.uploadToYouTube)(highlight.filePath, highlight.title, `AI-selected video highlight.\n\n${highlight.reason}`);
+        const result = await (0, youtubeUploader_1.uploadToYouTubeForUser)(userId, highlight.filePath, highlight.title, `AI-selected video highlight.\n\n${highlight.reason}`);
         highlight.status = "approved";
         highlight.videoUrl = result.videoUrl;
         return result.videoUrl;
@@ -132,8 +137,11 @@ async function approveWebHighlight(jobId, index) {
         throw error;
     }
 }
-function skipWebHighlight(jobId, index) {
+function skipWebHighlight(userId, jobId, index) {
     const job = jobs.get(jobId);
+    if (job?.userId !== userId) {
+        throw new Error("Job not found");
+    }
     const highlight = job?.highlights[index];
     if (!job || !highlight) {
         throw new Error("Highlight not found");
@@ -143,7 +151,7 @@ function skipWebHighlight(jobId, index) {
     }
     highlight.status = "skipped";
 }
-async function createWebUpload(filename, totalBytes) {
+async function createWebUpload(userId, filename, totalBytes) {
     if (!Number.isSafeInteger(totalBytes) || totalBytes <= 0) {
         throw new Error("Invalid video file size");
     }
@@ -156,10 +164,11 @@ async function createWebUpload(filename, totalBytes) {
         throw new Error("Unsupported video format");
     }
     const id = (0, node_crypto_1.randomUUID)();
-    const directory = path.join(process.cwd(), "uploads", "web-chunks", id);
+    const directory = path.join(process.cwd(), "uploads", "users", userId, "web-chunks", id);
     await fs.mkdir(directory, { recursive: true });
     uploads.set(id, {
         id,
+        userId,
         filename: safeFilename(filename),
         totalBytes,
         directory,
@@ -167,9 +176,9 @@ async function createWebUpload(filename, totalBytes) {
     });
     return { id, chunkSize: exports.WEB_CHUNK_SIZE };
 }
-async function saveWebUploadChunk(uploadId, part, data) {
+async function saveWebUploadChunk(userId, uploadId, part, data) {
     const upload = uploads.get(uploadId);
-    if (!upload) {
+    if (!upload || upload.userId !== userId) {
         throw new Error("Upload session not found or expired");
     }
     const totalParts = Math.ceil(upload.totalBytes / exports.WEB_CHUNK_SIZE);
@@ -188,16 +197,16 @@ async function saveWebUploadChunk(uploadId, part, data) {
     await fs.writeFile(path.join(upload.directory, `${part}.part`), data, { flag: "wx" });
     upload.received.add(part);
 }
-async function finishWebUpload(uploadId) {
+async function finishWebUpload(userId, uploadId) {
     const upload = uploads.get(uploadId);
-    if (!upload) {
+    if (!upload || upload.userId !== userId) {
         throw new Error("Upload session not found or expired");
     }
     const totalParts = Math.ceil(upload.totalBytes / exports.WEB_CHUNK_SIZE);
     if (upload.received.size !== totalParts) {
         throw new Error("Some upload chunks are still missing");
     }
-    const outputDirectory = path.join(process.cwd(), "uploads", `web-${uploadId}`);
+    const outputDirectory = path.join(process.cwd(), "uploads", "users", userId, `web-${uploadId}`);
     await fs.mkdir(outputDirectory, { recursive: true });
     const outputPath = path.join(outputDirectory, upload.filename);
     const output = await fs.open(outputPath, "w");
@@ -230,7 +239,10 @@ async function finishWebUpload(uploadId) {
     uploads.delete(uploadId);
     return outputPath;
 }
-function getWebHighlightPath(jobId, index) {
-    return jobs.get(jobId)?.highlights[index]?.filePath;
+function getWebHighlightPath(userId, jobId, index) {
+    const job = jobs.get(jobId);
+    if (!job || job.userId !== userId)
+        return undefined;
+    return job.highlights[index]?.filePath;
 }
 //# sourceMappingURL=webWorkflow.js.map

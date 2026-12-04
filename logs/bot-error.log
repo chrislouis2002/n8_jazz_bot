@@ -2311,3 +2311,12 @@ Gemini 3.8 Flash failed after retries. Trying Gemini 3.5 Flash-Lite fallback. {"
 Gemini detection unavailable. Switching to local FFmpeg fallback: Highlight 3 has invalid timestamps
 Website video processing failed: Command failed: /Users/chrislouis/n8_bot/tools/ffmpeg/ffmpeg -hide_banner -loglevel error -n -ss 142.45 -i /Users/chrislouis/n8_bot/uploads/video-link-e02990de-8d65-41b2-b4f5-a785a9a0593a/source.mp4 -t 45 -map 0:v:0 -map 0:a? -c:v libx264 -preset veryfast -crf 23 -c:a aac -b:a 128k -movflags +faststart /Users/chrislouis/n8_bot/uploads/video-link-e02990de-8d65-41b2-b4f5-a785a9a0593a/ai-processing/eb0f9692-2af8-4a2f-b93d-dbb63aeffbfd/ai-highlights/highlight-02.mp4
 
+Gemini temporarily unavailable. Retry 1/3 in 2s.
+Gemini temporarily unavailable. Retry 2/3 in 4s.
+Gemini temporarily unavailable. Retry 1/3 in 2s.
+Gemini temporarily unavailable. Retry 2/3 in 4s.
+Gemini temporarily unavailable. Retry 3/3 in 8s.
+Gemini 3.8 Flash failed after retries. Trying Gemini 3.5 Flash-Lite fallback. {"error":{"code":503,"message":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","status":"UNAVAILABLE"}}
+Gemini detection unavailable. Switching to local FFmpeg fallback: Highlight 5 has invalid timestamps
+Gemini temporarily unavailable. Retry 1/3 in 2s.
+Gemini detection unavailable. Switching to local FFmpeg fallback: Highlight 4 has invalid timestamps

@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { prepareHighlights, type PreparedHighlight } from "./highlightUploadPipeline";
 import { downloadAndInspectVideo } from "./videoDownloader";
 import { inspectVideo } from "./videoProcessor";
-import { uploadToYouTube } from "./youtubeUploader";
+import { uploadToYouTubeForUser } from "./youtubeUploader";
 
 
 const MAX_WEB_VIDEO_BYTES = 2 * 1024 * 1024 * 1024;
@@ -20,6 +20,7 @@ export interface WebHighlight extends PreparedHighlight {
 
 export interface WebJob {
     id: string;
+    userId: string;
     sourceName: string;
     status: "processing" | "ready" | "failed";
     createdAt: string;
@@ -30,6 +31,7 @@ export interface WebJob {
 
 interface WebUpload {
     id: string;
+    userId: string;
     filename: string;
     totalBytes: number;
     directory: string;
@@ -47,14 +49,16 @@ function safeFilename(value: string): string {
 }
 
 
-export function getWebJob(id: string): WebJob | undefined {
-    return jobs.get(id);
+export function getWebJob(userId: string, id: string): WebJob | undefined {
+    const job = jobs.get(id);
+    return job?.userId === userId ? job : undefined;
 }
 
 
-export function createWebJob(sourceName: string): WebJob {
+export function createWebJob(userId: string, sourceName: string): WebJob {
     const job: WebJob = {
         id: randomUUID(),
+        userId,
         sourceName,
         status: "processing",
         createdAt: new Date().toISOString(),
@@ -92,17 +96,18 @@ async function processFile(job: WebJob, filePath: string): Promise<void> {
 
 
 export function startWebFileJob(
+    userId: string,
     filePath: string,
     sourceName: string
 ): WebJob {
-    const job = createWebJob(sourceName);
+    const job = createWebJob(userId, sourceName);
     void processFile(job, filePath);
     return job;
 }
 
 
-export function startWebLinkJob(url: string): WebJob {
-    const job = createWebJob(url);
+export function startWebLinkJob(userId: string, url: string): WebJob {
+    const job = createWebJob(userId, url);
 
 
     void (async () => {
@@ -122,10 +127,14 @@ export function startWebLinkJob(url: string): WebJob {
 
 
 export async function approveWebHighlight(
+    userId: string,
     jobId: string,
     index: number
 ): Promise<string> {
     const job = jobs.get(jobId);
+    if (job?.userId !== userId) {
+        throw new Error("Job not found");
+    }
     const highlight = job?.highlights[index];
 
 
@@ -144,7 +153,8 @@ export async function approveWebHighlight(
 
 
     try {
-        const result = await uploadToYouTube(
+        const result = await uploadToYouTubeForUser(
+            userId,
             highlight.filePath,
             highlight.title,
             `AI-selected video highlight.\n\n${highlight.reason}`
@@ -162,8 +172,11 @@ export async function approveWebHighlight(
 }
 
 
-export function skipWebHighlight(jobId: string, index: number): void {
+export function skipWebHighlight(userId: string, jobId: string, index: number): void {
     const job = jobs.get(jobId);
+    if (job?.userId !== userId) {
+        throw new Error("Job not found");
+    }
     const highlight = job?.highlights[index];
 
 
@@ -182,6 +195,7 @@ export function skipWebHighlight(jobId: string, index: number): void {
 
 
 export async function createWebUpload(
+    userId: string,
     filename: string,
     totalBytes: number
 ): Promise<{ id: string; chunkSize: number }> {
@@ -205,7 +219,7 @@ export async function createWebUpload(
 
 
     const id = randomUUID();
-    const directory = path.join(process.cwd(), "uploads", "web-chunks", id);
+    const directory = path.join(process.cwd(), "uploads", "users", userId, "web-chunks", id);
 
 
     await fs.mkdir(directory, { recursive: true });
@@ -213,6 +227,7 @@ export async function createWebUpload(
 
     uploads.set(id, {
         id,
+        userId,
         filename: safeFilename(filename),
         totalBytes,
         directory,
@@ -225,6 +240,7 @@ export async function createWebUpload(
 
 
 export async function saveWebUploadChunk(
+    userId: string,
     uploadId: string,
     part: number,
     data: Buffer
@@ -232,7 +248,7 @@ export async function saveWebUploadChunk(
     const upload = uploads.get(uploadId);
 
 
-    if (!upload) {
+    if (!upload || upload.userId !== userId) {
         throw new Error("Upload session not found or expired");
     }
 
@@ -271,11 +287,11 @@ export async function saveWebUploadChunk(
 }
 
 
-export async function finishWebUpload(uploadId: string): Promise<string> {
+export async function finishWebUpload(userId: string, uploadId: string): Promise<string> {
     const upload = uploads.get(uploadId);
 
 
-    if (!upload) {
+    if (!upload || upload.userId !== userId) {
         throw new Error("Upload session not found or expired");
     }
 
@@ -291,6 +307,8 @@ export async function finishWebUpload(uploadId: string): Promise<string> {
     const outputDirectory = path.join(
         process.cwd(),
         "uploads",
+        "users",
+        userId,
         `web-${uploadId}`
     );
 
@@ -352,8 +370,11 @@ export async function finishWebUpload(uploadId: string): Promise<string> {
 
 
 export function getWebHighlightPath(
+    userId: string,
     jobId: string,
     index: number
 ): string | undefined {
-    return jobs.get(jobId)?.highlights[index]?.filePath;
+    const job = jobs.get(jobId);
+    if (!job || job.userId !== userId) return undefined;
+    return job.highlights[index]?.filePath;
 }

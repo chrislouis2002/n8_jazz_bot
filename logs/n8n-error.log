@@ -482,3 +482,35 @@ Error fetching feature flags Error [PostHogFetchNetworkError]: Network error whi
     }
   }
 }
+Error fetching feature flags Error [PostHogFetchNetworkError]: Network error while fetching PostHog
+    at new PostHogFetchNetworkError (/Users/chrislouis/.nvm/versions/node/v22.19.0/lib/node_modules/n8n/node_modules/posthog-core/src/index.ts:41:5)
+    at PostHog.<anonymous> (/Users/chrislouis/.nvm/versions/node/v22.19.0/lib/node_modules/n8n/node_modules/posthog-core/src/index.ts:546:17)
+    at step (/Users/chrislouis/.nvm/versions/node/v22.19.0/lib/node_modules/n8n/node_modules/node_modules/tslib/tslib.es6.js:102:23)
+    at Object.throw (/Users/chrislouis/.nvm/versions/node/v22.19.0/lib/node_modules/n8n/node_modules/node_modules/tslib/tslib.es6.js:83:53)
+    at rejected (/Users/chrislouis/.nvm/versions/node/v22.19.0/lib/node_modules/n8n/node_modules/node_modules/tslib/tslib.es6.js:74:65)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  error: TypeError: fetch failed
+      at node:internal/deps/undici/undici:13510:13
+      at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+    [cause]: Error: getaddrinfo ENOTFOUND us.i.posthog.com
+        at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:dns:111:26) {
+      errno: -3008,
+      code: 'ENOTFOUND',
+      syscall: 'getaddrinfo',
+      hostname: 'us.i.posthog.com'
+    }
+  },
+  [cause]: TypeError: fetch failed
+      at node:internal/deps/undici/undici:13510:13
+      at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+    [cause]: Error: getaddrinfo ENOTFOUND us.i.posthog.com
+        at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:dns:111:26) {
+      errno: -3008,
+      code: 'ENOTFOUND',
+      syscall: 'getaddrinfo',
+      hostname: 'us.i.posthog.com'
+    }
+  }
+}
+2026-12-03T17:21:29.801Z [Rudder] error: Response error code: ENOTFOUND
+2026-12-03T17:21:29.827Z [Rudder] error: Error: ENOTFOUND

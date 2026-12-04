@@ -82,17 +82,31 @@ footer{text-align:center;color:#697187;font-size:12px;margin-top:42px}
 
 
 <section class="panel login" id="loginPanel">
-  <h2>Welcome back</h2>
-  <p class="hint">Enter your demo access password to open the workspace.</p>
+  <h2 id="authTitle">Welcome back</h2>
+  <p class="hint" id="authHint">Sign in to your ClipForge account.</p>
   <form id="loginForm">
-    <input class="field" id="password" type="password" placeholder="Access password" autocomplete="current-password" required>
-    <button class="primary full" id="loginButton">Enter workspace</button>
+    <input class="field" id="email" type="email" placeholder="Email address" autocomplete="email" required>
+    <input class="field" id="password" type="password" placeholder="Password (12–128 characters)" autocomplete="current-password" minlength="12" maxlength="128" style="margin-top:10px" required>
+    <button class="primary full" id="loginButton">Sign in</button>
   </form>
+  <button class="secondary full" type="button" id="authModeButton">Create a new account</button>
   <div class="error" id="loginError"></div>
 </section>
 
 
 <main class="workspace" id="workspace">
+  <section class="panel" id="youtubePanel">
+    <h2>YouTube account</h2>
+    <p class="hint">Connect your own YouTube channel to publish approved highlights privately.</p>
+    <p id="youtubeStatus" class="state">Checking YouTube connection…</p>
+    <div class="actions">
+      <button class="primary" type="button" id="youtubeConnectButton">Connect YouTube</button>
+      <button class="secondary hidden" type="button" id="youtubeDisconnectButton">Disconnect</button>
+    </div>
+    <div class="error" id="youtubeError"></div>
+  </section>
+
+
   <section class="panel">
     <h2>Start with a video</h2>
     <p class="hint">Paste a public video link or upload a file from your device.</p>
@@ -150,25 +164,126 @@ async function api(url, options={}) {
 }
 
 
+async function refreshYouTubeStatus() {
+  const status = $("youtubeStatus");
+  const connect = $("youtubeConnectButton");
+  const disconnect = $("youtubeDisconnectButton");
+  const error = $("youtubeError");
+
+
+  try {
+    const data = await api("/api/youtube/status");
+    if (data.connected) {
+      status.textContent = "Connected to your YouTube account. Approved clips will upload to your channel.";
+      connect.textContent = "Reconnect YouTube";
+      disconnect.classList.remove("hidden");
+      if (new URLSearchParams(window.location.search).get("youtube") === "connected") {
+        error.style.color = "var(--green)";
+        error.textContent = "YouTube connected successfully.";
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    } else {
+      status.textContent = "YouTube is not connected yet.";
+      connect.textContent = "Connect YouTube";
+      disconnect.classList.add("hidden");
+    }
+  } catch (err) {
+    status.textContent = "Could not check YouTube connection.";
+    error.textContent = err.message;
+  }
+}
+
+
+$("youtubeConnectButton").addEventListener("click", async () => {
+  const button = $("youtubeConnectButton");
+  $("youtubeError").textContent = "";
+  button.disabled = true;
+  button.textContent = "Connecting…";
+  try {
+    const data = await api("/api/youtube/connect");
+    if (!data.url) throw new Error("The server did not return a Google authorization link.");
+    window.location.href = data.url;
+  } catch (err) {
+    $("youtubeError").textContent = err.message;
+    button.disabled = false;
+    button.textContent = "Connect YouTube";
+  }
+});
+
+
+$("youtubeDisconnectButton").addEventListener("click", async () => {
+  const button = $("youtubeDisconnectButton");
+  button.disabled = true;
+  $("youtubeError").textContent = "";
+  try {
+    await api("/api/youtube/disconnect", {method:"POST"});
+    await refreshYouTubeStatus();
+  } catch (err) {
+    $("youtubeError").textContent = err.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+
 function showWorkspace() {
   $("loginPanel").classList.add("hidden");
   $("workspace").style.display = "block";
+  refreshYouTubeStatus();
 }
-if (token) showWorkspace();
+
+
+
+
+let authMode = "login";
+
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const registering = mode === "register";
+
+
+  $("authTitle").textContent = registering ? "Create your account" : "Welcome back";
+  $("authHint").textContent = registering
+    ? "Create your free ClipForge account to get started."
+    : "Sign in to your ClipForge account.";
+  $("loginButton").textContent = registering ? "Create account" : "Sign in";
+  $("authModeButton").textContent = registering
+    ? "Already have an account? Sign in"
+    : "Create a new account";
+  $("password").autocomplete = registering ? "new-password" : "current-password";
+  $("loginError").textContent = "";
+}
+
+
+$("authModeButton").addEventListener("click", () => {
+  setAuthMode(authMode === "login" ? "register" : "login");
+});
+
+
 
 
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
   $("loginButton").disabled = true;
   $("loginError").textContent = "";
+
+
   try {
-    const response = await fetch("/api/login", {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({password:$("password").value})
+    const response = await fetch(`/api/${authMode}`, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        email: $("email").value.trim(),
+        password: $("password").value
+      })
     });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Login failed");
+
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Authentication failed.");
+
+
     token = data.token;
     sessionStorage.setItem("clipforge_token", token);
     showWorkspace();
@@ -178,6 +293,27 @@ $("loginForm").addEventListener("submit", async e => {
     $("loginButton").disabled = false;
   }
 });
+
+
+
+
+async function restoreSession() {
+  if (!token) return;
+
+
+  try {
+    await api("/api/me");
+    showWorkspace();
+  } catch {
+    token = "";
+    sessionStorage.removeItem("clipforge_token");
+  }
+}
+
+
+restoreSession();
+
+
 
 
 function setStatus(title, detail, progress) {

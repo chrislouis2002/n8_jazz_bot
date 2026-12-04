@@ -7,23 +7,24 @@ export interface WebHighlight extends PreparedHighlight {
 }
 export interface WebJob {
     id: string;
+    userId: string;
     sourceName: string;
     status: "processing" | "ready" | "failed";
     createdAt: string;
     highlights: WebHighlight[];
     error?: string;
 }
-export declare function getWebJob(id: string): WebJob | undefined;
-export declare function createWebJob(sourceName: string): WebJob;
-export declare function startWebFileJob(filePath: string, sourceName: string): WebJob;
-export declare function startWebLinkJob(url: string): WebJob;
-export declare function approveWebHighlight(jobId: string, index: number): Promise<string>;
-export declare function skipWebHighlight(jobId: string, index: number): void;
-export declare function createWebUpload(filename: string, totalBytes: number): Promise<{
+export declare function getWebJob(userId: string, id: string): WebJob | undefined;
+export declare function createWebJob(userId: string, sourceName: string): WebJob;
+export declare function startWebFileJob(userId: string, filePath: string, sourceName: string): WebJob;
+export declare function startWebLinkJob(userId: string, url: string): WebJob;
+export declare function approveWebHighlight(userId: string, jobId: string, index: number): Promise<string>;
+export declare function skipWebHighlight(userId: string, jobId: string, index: number): void;
+export declare function createWebUpload(userId: string, filename: string, totalBytes: number): Promise<{
     id: string;
     chunkSize: number;
 }>;
-export declare function saveWebUploadChunk(uploadId: string, part: number, data: Buffer): Promise<void>;
-export declare function finishWebUpload(uploadId: string): Promise<string>;
-export declare function getWebHighlightPath(jobId: string, index: number): string | undefined;
+export declare function saveWebUploadChunk(userId: string, uploadId: string, part: number, data: Buffer): Promise<void>;
+export declare function finishWebUpload(userId: string, uploadId: string): Promise<string>;
+export declare function getWebHighlightPath(userId: string, jobId: string, index: number): string | undefined;
 //# sourceMappingURL=webWorkflow.d.ts.map

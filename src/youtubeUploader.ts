@@ -99,3 +99,68 @@ export async function uploadToYouTube(
         privacyStatus: response.data.status?.privacyStatus ?? "unknown"
     };
 }
+
+
+
+
+// Website uploads use the individual ClipForge user's YouTube account.
+export async function uploadToYouTubeForUser(
+    userId: string,
+    videoPath: string,
+    title: string,
+    description: string
+): Promise<YouTubeUploadResult> {
+    const { getYouTubeAuthForUser } = await import("./youtubeOAuth.js");
+    const absolutePath = path.resolve(videoPath);
+
+
+    const stats = await fs.promises.stat(absolutePath);
+
+
+    if (!stats.isFile() || stats.size <= 0) {
+        throw new Error("YouTube upload file is empty or invalid");
+    }
+
+
+    const auth = await getYouTubeAuthForUser(userId);
+
+
+    const youtube = google.youtube({
+        version: "v3",
+        auth
+    });
+
+
+    const response = await youtube.videos.insert({
+        part: ["snippet", "status"],
+        requestBody: {
+            snippet: {
+                title: title.slice(0, 100),
+                description,
+                categoryId: "22"
+            },
+            status: {
+                privacyStatus: "private",
+                selfDeclaredMadeForKids: false
+            }
+        },
+        media: {
+            body: fs.createReadStream(absolutePath) as Readable
+        }
+    });
+
+
+    const videoId = response.data.id;
+
+
+    if (!videoId) {
+        throw new Error("YouTube did not return a video ID");
+    }
+
+
+    return {
+        videoId,
+        videoUrl: `https://youtu.be/${videoId}`,
+        privacyStatus: response.data.status?.privacyStatus ?? "unknown"
+    };
+}

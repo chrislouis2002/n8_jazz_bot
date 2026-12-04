@@ -44,7 +44,8 @@ const path = __importStar(require("node:path"));
 const videoProcessor_1 = require("./videoProcessor");
 const highlightWorkflow_1 = require("./highlightWorkflow");
 const videoDownloader_1 = require("./videoDownloader");
-const node_crypto_1 = require("node:crypto");
+const authStore_1 = require("./authStore");
+const youtubeOAuth_1 = require("./youtubeOAuth");
 const webWorkflow_1 = require("./webWorkflow");
 const PORT = process.env.PORT || 3000;
 const app = (0, express_1.default)();
@@ -292,54 +293,130 @@ app.post("/process-telegram-video", async (req, res) => {
         });
     }
 });
-// Website demo sessions. Set WEB_DEMO_PASSWORD in .env before using the website.
-const webSessions = new Map();
-const WEB_SESSION_LIFETIME = 12 * 60 * 60 * 1000;
-function webSessionValid(req) {
-    const header = req.headers.authorization || "";
-    if (!header.startsWith("Bearer "))
-        return false;
-    const token = header.slice(7);
-    const expires = webSessions.get(token);
-    if (!expires || expires < Date.now()) {
-        webSessions.delete(token);
-        return false;
+// Individual website accounts and persistent sessions.
+async function requireWebSession(req, res, next) {
+    try {
+        const header = req.headers.authorization || "";
+        if (!header.startsWith("Bearer ")) {
+            res.status(401).json({ success: false, error: "Please sign in again." });
+            return;
+        }
+        const user = await (0, authStore_1.getUserFromSession)(header.slice(7));
+        if (!user) {
+            res.status(401).json({ success: false, error: "Please sign in again." });
+            return;
+        }
+        res.locals.user = user;
+        next();
     }
-    return true;
-}
-function requireWebSession(req, res, next) {
-    if (!webSessionValid(req)) {
-        res.status(401).json({ success: false, error: "Please sign in again." });
-        return;
+    catch (error) {
+        console.error("Session verification failed:", error);
+        res.status(500).json({ success: false, error: "Could not verify your session." });
     }
-    next();
 }
-// Website login
-app.post("/api/login", (req, res) => {
-    const expected = process.env.WEB_DEMO_PASSWORD;
-    const supplied = req.body?.password;
-    if (!expected) {
-        return res.status(503).json({
+// Register a new account
+app.post("/api/register", async (req, res) => {
+    try {
+        const { email, password } = req.body ?? {};
+        if (typeof email !== "string" || typeof password !== "string") {
+            return res.status(400).json({ success: false, error: "Enter your email and password." });
+        }
+        const result = await (0, authStore_1.registerUser)(email, password);
+        return res.status(201).json({ success: true, ...result });
+    }
+    catch (error) {
+        return res.status(400).json({
             success: false,
-            error: "Website access is not configured yet. Set WEB_DEMO_PASSWORD in .env.",
+            error: error instanceof Error ? error.message : "Registration failed."
         });
     }
-    if (typeof supplied !== "string") {
-        return res.status(401).json({ success: false, error: "Incorrect password." });
+});
+// Log in to an existing account
+app.post("/api/login", async (req, res) => {
+    try {
+        const { email, password } = req.body ?? {};
+        if (typeof email !== "string" || typeof password !== "string") {
+            return res.status(400).json({ success: false, error: "Enter your email and password." });
+        }
+        const result = await (0, authStore_1.loginUser)(email, password);
+        return res.json({ success: true, ...result });
     }
-    const expectedBuffer = Buffer.from(expected);
-    const suppliedBuffer = Buffer.from(supplied);
-    if (expectedBuffer.length !== suppliedBuffer.length ||
-        !(0, node_crypto_1.timingSafeEqual)(expectedBuffer, suppliedBuffer)) {
-        return res.status(401).json({ success: false, error: "Incorrect password." });
+    catch (error) {
+        return res.status(401).json({
+            success: false,
+            error: error instanceof Error ? error.message : "Login failed."
+        });
     }
-    const token = (0, node_crypto_1.randomBytes)(32).toString("hex");
-    webSessions.set(token, Date.now() + WEB_SESSION_LIFETIME);
-    return res.json({
-        success: true,
-        token,
-        expiresIn: WEB_SESSION_LIFETIME,
-    });
+});
+// Return the currently signed-in account
+app.get("/api/me", requireWebSession, (req, res) => {
+    return res.json({ success: true, user: res.locals.user });
+});
+// Log out and revoke the current session
+app.post("/api/logout", requireWebSession, async (req, res) => {
+    const token = (req.headers.authorization || "").slice(7);
+    await (0, authStore_1.logoutUser)(token);
+    return res.json({ success: true });
+});
+// Start connecting the signed-in user's YouTube account.
+app.get("/api/youtube/connect", requireWebSession, async (req, res) => {
+    try {
+        const url = await (0, youtubeOAuth_1.getYouTubeAuthorizationUrl)(res.locals.user.id);
+        return res.json({ success: true, url });
+    }
+    catch (error) {
+        console.error("Could not start YouTube authorization:", error);
+        return res.status(500).json({
+            success: false,
+            error: "Could not start YouTube connection."
+        });
+    }
+});
+// Google redirects here after the user approves access.
+app.get("/api/youtube/callback", async (req, res) => {
+    const code = req.query.code;
+    const state = req.query.state;
+    if (typeof code !== "string" || typeof state !== "string") {
+        return res.status(400).send("YouTube connection was not completed. Please return to ClipForge and try again.");
+    }
+    try {
+        await (0, youtubeOAuth_1.completeYouTubeAuthorization)(code, state);
+        return res.redirect("/?youtube=connected");
+    }
+    catch (error) {
+        console.error("YouTube authorization failed:", error);
+        return res.status(400).send(error instanceof Error
+            ? error.message
+            : "YouTube connection failed. Please return to ClipForge and try again.");
+    }
+});
+// Check whether the signed-in user has connected YouTube.
+app.get("/api/youtube/status", requireWebSession, async (req, res) => {
+    try {
+        const connected = await (0, youtubeOAuth_1.isYouTubeConnected)(res.locals.user.id);
+        return res.json({ success: true, connected });
+    }
+    catch (error) {
+        console.error("Could not check YouTube connection:", error);
+        return res.status(500).json({
+            success: false,
+            error: "Could not check YouTube connection."
+        });
+    }
+});
+// Disconnect only the signed-in user's YouTube account.
+app.post("/api/youtube/disconnect", requireWebSession, async (req, res) => {
+    try {
+        await (0, youtubeOAuth_1.disconnectYouTube)(res.locals.user.id);
+        return res.json({ success: true });
+    }
+    catch (error) {
+        console.error("Could not disconnect YouTube:", error);
+        return res.status(500).json({
+            success: false,
+            error: "Could not disconnect YouTube."
+        });
+    }
 });
 // Start processing a video link
 app.post("/api/process-link", requireWebSession, (req, res) => {
@@ -347,7 +424,7 @@ app.post("/api/process-link", requireWebSession, (req, res) => {
     if (typeof url !== "string" || !url.trim()) {
         return res.status(400).json({ success: false, error: "Enter a video link." });
     }
-    const job = (0, webWorkflow_1.startWebLinkJob)(url.trim());
+    const job = (0, webWorkflow_1.startWebLinkJob)(res.locals.user.id, url.trim());
     return res.status(202).json({ success: true, job });
 });
 // Create a chunked upload
@@ -358,7 +435,7 @@ app.post("/api/uploads/init", requireWebSession, async (req, res) => {
         if (typeof filename !== "string" || typeof size !== "number") {
             return res.status(400).json({ success: false, error: "Invalid upload details." });
         }
-        const upload = await (0, webWorkflow_1.createWebUpload)(filename, size);
+        const upload = await (0, webWorkflow_1.createWebUpload)(res.locals.user.id, filename, size);
         return res.status(201).json({ success: true, ...upload });
     }
     catch (error) {
@@ -375,7 +452,7 @@ app.put("/api/uploads/:id/:part", requireWebSession, express_1.default.raw({ typ
         if (!Buffer.isBuffer(req.body)) {
             return res.status(400).json({ success: false, error: "Upload chunk is missing." });
         }
-        await (0, webWorkflow_1.saveWebUploadChunk)(String(req.params.id ?? ""), part, req.body);
+        await (0, webWorkflow_1.saveWebUploadChunk)(res.locals.user.id, String(req.params.id ?? ""), part, req.body);
         return res.json({ success: true, received: part });
     }
     catch (error) {
@@ -388,8 +465,8 @@ app.put("/api/uploads/:id/:part", requireWebSession, express_1.default.raw({ typ
 // Finish upload and begin AI processing
 app.post("/api/uploads/:id/complete", requireWebSession, async (req, res) => {
     try {
-        const filePath = await (0, webWorkflow_1.finishWebUpload)(String(req.params.id ?? ""));
-        const job = (0, webWorkflow_1.startWebFileJob)(filePath, path.basename(filePath));
+        const filePath = await (0, webWorkflow_1.finishWebUpload)(res.locals.user.id, String(req.params.id ?? ""));
+        const job = (0, webWorkflow_1.startWebFileJob)(res.locals.user.id, filePath, path.basename(filePath));
         return res.status(202).json({ success: true, job });
     }
     catch (error) {
@@ -401,7 +478,7 @@ app.post("/api/uploads/:id/complete", requireWebSession, async (req, res) => {
 });
 // Read processing status and generated highlights
 app.get("/api/jobs/:id", requireWebSession, (req, res) => {
-    const job = (0, webWorkflow_1.getWebJob)(String(req.params.id ?? ""));
+    const job = (0, webWorkflow_1.getWebJob)(res.locals.user.id, String(req.params.id ?? ""));
     if (!job) {
         return res.status(404).json({ success: false, error: "Job not found." });
     }
@@ -410,7 +487,7 @@ app.get("/api/jobs/:id", requireWebSession, (req, res) => {
 // Preview an individual generated clip
 app.get("/api/jobs/:id/highlights/:index/video", requireWebSession, (req, res) => {
     const index = Number(req.params.index);
-    const filePath = (0, webWorkflow_1.getWebHighlightPath)(String(req.params.id ?? ""), index);
+    const filePath = (0, webWorkflow_1.getWebHighlightPath)(res.locals.user.id, String(req.params.id ?? ""), index);
     if (!filePath) {
         return res.status(404).json({ success: false, error: "Clip not found." });
     }
@@ -419,7 +496,7 @@ app.get("/api/jobs/:id/highlights/:index/video", requireWebSession, (req, res) =
 // Approve and privately upload a highlight to YouTube
 app.post("/api/jobs/:id/highlights/:index/approve", requireWebSession, async (req, res) => {
     try {
-        const videoUrl = await (0, webWorkflow_1.approveWebHighlight)(String(req.params.id ?? ""), Number(req.params.index));
+        const videoUrl = await (0, webWorkflow_1.approveWebHighlight)(res.locals.user.id, String(req.params.id ?? ""), Number(req.params.index));
         return res.json({ success: true, videoUrl });
     }
     catch (error) {
@@ -432,7 +509,7 @@ app.post("/api/jobs/:id/highlights/:index/approve", requireWebSession, async (re
 // Skip a highlight
 app.post("/api/jobs/:id/highlights/:index/skip", requireWebSession, (req, res) => {
     try {
-        (0, webWorkflow_1.skipWebHighlight)(String(req.params.id ?? ""), Number(req.params.index));
+        (0, webWorkflow_1.skipWebHighlight)(res.locals.user.id, String(req.params.id ?? ""), Number(req.params.index));
         return res.json({ success: true });
     }
     catch (error) {

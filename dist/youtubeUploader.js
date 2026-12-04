@@ -34,6 +34,7 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.uploadToYouTube = uploadToYouTube;
+exports.uploadToYouTubeForUser = uploadToYouTubeForUser;
 const googleapis_1 = require("googleapis");
 const fs = __importStar(require("node:fs"));
 const path = __importStar(require("node:path"));
@@ -49,6 +50,46 @@ async function uploadToYouTube(videoPath, title, description) {
     const token = JSON.parse(await fs.promises.readFile(tokenPath, "utf8"));
     const auth = new googleapis_1.google.auth.OAuth2(clientData.client_id, clientData.client_secret);
     auth.setCredentials(token);
+    const youtube = googleapis_1.google.youtube({
+        version: "v3",
+        auth
+    });
+    const response = await youtube.videos.insert({
+        part: ["snippet", "status"],
+        requestBody: {
+            snippet: {
+                title: title.slice(0, 100),
+                description,
+                categoryId: "22"
+            },
+            status: {
+                privacyStatus: "private",
+                selfDeclaredMadeForKids: false
+            }
+        },
+        media: {
+            body: fs.createReadStream(absolutePath)
+        }
+    });
+    const videoId = response.data.id;
+    if (!videoId) {
+        throw new Error("YouTube did not return a video ID");
+    }
+    return {
+        videoId,
+        videoUrl: `https://youtu.be/${videoId}`,
+        privacyStatus: response.data.status?.privacyStatus ?? "unknown"
+    };
+}
+// Website uploads use the individual ClipForge user's YouTube account.
+async function uploadToYouTubeForUser(userId, videoPath, title, description) {
+    const { getYouTubeAuthForUser } = await import("./youtubeOAuth.js");
+    const absolutePath = path.resolve(videoPath);
+    const stats = await fs.promises.stat(absolutePath);
+    if (!stats.isFile() || stats.size <= 0) {
+        throw new Error("YouTube upload file is empty or invalid");
+    }
+    const auth = await getYouTubeAuthForUser(userId);
     const youtube = googleapis_1.google.youtube({
         version: "v3",
         auth
