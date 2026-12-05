@@ -9,7 +9,7 @@
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "https://9496b9ac95839c.app.lhr.life/api/$1"
+      "dest": "https://swift-ocean-75b46bbe.tunnl.gg/api/$1"
     },
     {
       "src": "/(.*)",
