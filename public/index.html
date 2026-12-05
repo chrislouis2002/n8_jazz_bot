@@ -150,7 +150,7 @@ const $ = id => document.getElementById(id);
 let token = sessionStorage.getItem("clipforge_token") || "";
 let activeJob = null;
 let pollTimer = null;
-const headers = () => ({Authorization:"Bearer "+token});
+const headers = () => ({Authorization:"Bearer "+token, "tunnl-skip-browser-warning":"1"});
 
 
 async function api(url, options={}) {
@@ -272,7 +272,7 @@ $("loginForm").addEventListener("submit", async e => {
   try {
     const response = await fetch(`/api/${authMode}`, {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
+      headers: {"Content-Type": "application/json", "tunnl-skip-browser-warning":"1"},
       body: JSON.stringify({
         email: $("email").value.trim(),
         password: $("password").value
