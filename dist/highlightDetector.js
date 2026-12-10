@@ -242,14 +242,16 @@ async function detectHighlights(inputPath, durationSeconds) {
         throw new Error("Video file is empty or invalid");
     }
     try {
-        return await detectGeminiHighlights(videoPath, durationSeconds);
+        const geminiHighlights = await detectGeminiHighlights(videoPath, durationSeconds);
+        if (geminiHighlights.length > 0) {
+            return geminiHighlights;
+        }
+        console.warn("Gemini returned zero highlights. Switching to local FFmpeg fallback.");
     }
     catch (error) {
-        const message = error instanceof Error
-            ? error.message
-            : String(error);
+        const message = error instanceof Error ? error.message : String(error);
         console.warn("Gemini detection unavailable. Switching to local FFmpeg fallback:", message);
-        return await (0, localHighlightDetector_1.detectLocalHighlights)(videoPath, durationSeconds);
     }
+    return await (0, localHighlightDetector_1.detectLocalHighlights)(videoPath, durationSeconds);
 }
 //# sourceMappingURL=highlightDetector.js.map

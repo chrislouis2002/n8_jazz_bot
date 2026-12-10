@@ -82,6 +82,8 @@ async function processFile(job, filePath) {
         job.highlights = highlights.map((highlight) => ({
             ...highlight,
             status: "pending",
+            originalStatus: "pending",
+            shortStatus: "pending",
         }));
         job.status = "ready";
     }
@@ -111,28 +113,57 @@ function startWebLinkJob(userId, url) {
     })();
     return job;
 }
-async function approveWebHighlight(userId, jobId, index) {
+async function approveWebHighlight(userId, jobId, index, variant = "original") {
     const job = jobs.get(jobId);
     if (job?.userId !== userId) {
         throw new Error("Job not found");
     }
-    const highlight = job?.highlights[index];
-    if (!job || !highlight) {
+    const highlight = job.highlights[index];
+    if (!highlight) {
         throw new Error("Highlight not found");
     }
-    if (highlight.status !== "pending" && highlight.status !== "failed") {
-        throw new Error("This highlight has already been handled");
+    const variantStatus = variant === "original"
+        ? highlight.originalStatus
+        : highlight.shortStatus;
+    if (variantStatus !== "pending" && variantStatus !== "failed") {
+        throw new Error(`The ${variant} version has already been handled`);
+    }
+    if (highlight.status === "skipped") {
+        throw new Error("This highlight has been skipped");
+    }
+    if (variant === "original") {
+        highlight.originalStatus = "uploading";
+    }
+    else {
+        highlight.shortStatus = "uploading";
     }
     highlight.status = "uploading";
     delete highlight.error;
     try {
-        const result = await (0, youtubeUploader_1.uploadToYouTubeForUser)(userId, highlight.filePath, highlight.title, `AI-selected video highlight.\n\n${highlight.reason}`);
-        highlight.status = "approved";
-        highlight.videoUrl = result.videoUrl;
+        const result = await (0, youtubeUploader_1.uploadToYouTubeForUser)(userId, variant === "original" ? highlight.originalFilePath : highlight.filePath, highlight.title, `AI-selected video highlight.\\n\\n${highlight.reason}`);
+        if (variant === "original") {
+            highlight.originalStatus = "approved";
+            highlight.originalVideoUrl = result.videoUrl;
+        }
+        else {
+            highlight.shortStatus = "approved";
+            highlight.shortVideoUrl = result.videoUrl;
+        }
+        highlight.status = "pending";
+        if (highlight.originalStatus === "approved" &&
+            highlight.shortStatus === "approved") {
+            highlight.status = "approved";
+        }
         return result.videoUrl;
     }
     catch (error) {
-        highlight.status = "failed";
+        if (variant === "original") {
+            highlight.originalStatus = "failed";
+        }
+        else {
+            highlight.shortStatus = "failed";
+        }
+        highlight.status = "pending";
         highlight.error = error instanceof Error ? error.message : String(error);
         throw error;
     }
@@ -142,12 +173,16 @@ function skipWebHighlight(userId, jobId, index) {
     if (job?.userId !== userId) {
         throw new Error("Job not found");
     }
-    const highlight = job?.highlights[index];
-    if (!job || !highlight) {
+    const highlight = job.highlights[index];
+    if (!highlight) {
         throw new Error("Highlight not found");
     }
-    if (highlight.status !== "pending" && highlight.status !== "failed") {
-        throw new Error("This highlight has already been handled");
+    if (highlight.status === "uploading" ||
+        highlight.originalStatus === "uploading" ||
+        highlight.shortStatus === "uploading" ||
+        highlight.originalStatus === "approved" ||
+        highlight.shortStatus === "approved") {
+        throw new Error("This highlight cannot be skipped after publishing has started");
     }
     highlight.status = "skipped";
 }
@@ -239,10 +274,13 @@ async function finishWebUpload(userId, uploadId) {
     uploads.delete(uploadId);
     return outputPath;
 }
-function getWebHighlightPath(userId, jobId, index) {
+function getWebHighlightPath(userId, jobId, index, variant = "short") {
     const job = jobs.get(jobId);
     if (!job || job.userId !== userId)
         return undefined;
-    return job.highlights[index]?.filePath;
+    const highlight = job.highlights[index];
+    if (!highlight)
+        return undefined;
+    return variant === "original" ? highlight.originalFilePath : highlight.filePath;
 }
 //# sourceMappingURL=webWorkflow.js.map

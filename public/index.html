@@ -46,12 +46,23 @@ h2{font-size:19px;margin:0 0 5px}
 .status small{color:var(--muted)}
 .progress{height:6px;background:#303448;border-radius:10px;overflow:hidden;margin-top:12px}
 .progress div{height:100%;width:0;background:linear-gradient(90deg,#8c6bf0,#c1a9ff);transition:width .2s}
+
 .results{margin-top:30px}
 .results-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
 .results-head h2{margin:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.cards{display:grid;grid-template-columns:1fr;gap:24px}
 .clip{background:#191d2a;border:1px solid var(--line);border-radius:17px;overflow:hidden}
-.clip video{width:100%;display:block;aspect-ratio:9/16;max-height:380px;background:#090a0f;object-fit:contain}
+.clip video{width:100%;height:auto;display:block;max-height:none;aspect-ratio:auto;background:#090a0f;object-fit:contain;border-radius:9px;margin:0 auto}
+.clip video.original-preview,.clip video.short-preview{display:block;width:auto;height:auto;max-width:100%;max-height:60vh;aspect-ratio:auto;object-fit:contain;margin:0 auto}
+.versions{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+.version{min-width:0;background:#141722;border:1px solid var(--line);border-radius:14px;padding:16px}
+.version-title{font-size:15px;font-weight:700;margin-bottom:12px}
+.publish-version{display:block;width:100%;margin-top:10px;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:700;background:#b6f3d9;color:#123b2d;border:0}
+.publish-version:disabled{opacity:.65;cursor:default}
+.version-state{font-size:12px;color:var(--muted);margin-top:8px}
+.version .result-link{display:block;margin-top:8px}
+.download{display:block;width:100%;margin-top:8px;padding:7px;border:1px solid #414760;border-radius:8px;background:#292d40;color:#eee;font-size:12px}
+@media(max-width:420px){.versions{grid-template-columns:1fr}}
 .clip-body{padding:15px}
 .clip-title{font-weight:700;margin-bottom:5px}
 .reason{font-size:12px;color:var(--muted);min-height:37px}
@@ -107,6 +118,9 @@ footer{text-align:center;color:#697187;font-size:12px;margin-top:42px}
   </section>
 
 
+
+
+
   <section class="panel">
     <h2>Start with a video</h2>
     <p class="hint">Paste a public video link or upload a file from your device.</p>
@@ -116,6 +130,14 @@ footer{text-align:center;color:#697187;font-size:12px;margin-top:42px}
         <button class="primary" id="linkButton">Analyse link</button>
       </div>
     </form>
+
+
+    <div class="external-download">
+      <h3>Download videos from YouTube, TikTok, Instagram, Facebook, X (Twitter), Reddit, Twitch, Dailymotion and more.</h3>
+      <a class="primary" href="https://yt-dlp.run/" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;">Video Downloader tool</a>
+    </div>
+
+
     <div class="or">OR UPLOAD A VIDEO</div>
     <div class="upload-zone">
       <strong>Choose a video from your device</strong>
@@ -431,65 +453,203 @@ async function renderClips(job) {
     $("clipCards").textContent = "No highlights were found in this video.";
     return;
   }
+
+
   for (let i=0;i<job.highlights.length;i++) {
     const clip = job.highlights[i];
     const card = document.createElement("article");
     card.className = "clip";
-    const video = document.createElement("video");
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = "metadata";
-    try {
-      const response = await fetch(`/api/jobs/${job.id}/highlights/${i}/video`,{headers:headers()});
-      if (!response.ok) throw new Error("Preview unavailable");
-      video.src = URL.createObjectURL(await response.blob());
-    } catch {}
+
+
     const body = document.createElement("div");
     body.className = "clip-body";
+
+
     const title = document.createElement("div");
     title.className = "clip-title";
     title.textContent = clip.title || `Highlight ${i+1}`;
+
+
     const reason = document.createElement("div");
     reason.className = "reason";
     reason.textContent = clip.reason || "";
+
+
+    const versions = document.createElement("div");
+    versions.className = "versions";
+
+
+    for (const variant of ["original","short"]) {
+      const version = document.createElement("div");
+      version.className = "version";
+
+
+      const versionTitle = document.createElement("div");
+      versionTitle.className = "version-title";
+      versionTitle.textContent = variant === "original"
+        ? "Original Highlight"
+        : "Vertical Short · 9:16";
+
+
+      const variantStatus = variant === "original"
+        ? (clip.originalStatus || "pending")
+        : (clip.shortStatus || "pending");
+
+
+      const video = document.createElement("video");
+      video.classList.add(variant === "original" ? "original-preview" : "short-preview");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+
+
+      const videoUrl = `/api/jobs/${job.id}/highlights/${i}/video?variant=${variant}`;
+      try {
+        const response = await fetch(videoUrl,{headers:headers()});
+        if (!response.ok) throw new Error("Preview unavailable");
+        video.src = URL.createObjectURL(await response.blob());
+      } catch {
+        video.poster = "";
+      }
+
+
+      const download = document.createElement("button");
+      download.className = "download";
+      download.textContent = "Download video";
+      download.onclick = async () => {
+        download.disabled = true;
+        download.textContent = "Preparing download…";
+        try {
+          const response = await fetch(videoUrl,{headers:headers()});
+          if (!response.ok) throw new Error("Download unavailable");
+          const objectUrl = URL.createObjectURL(await response.blob());
+          const link = document.createElement("a");
+          link.href = objectUrl;
+          link.download = `${variant === "original" ? "original-highlight" : "vertical-short"}-${i+1}.mp4`;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(objectUrl),60000);
+          download.textContent = "Download again";
+        } catch (err) {
+          download.textContent = err.message || "Download failed";
+        } finally {
+          download.disabled = false;
+        }
+      };
+
+
+      const publish = document.createElement("button");
+      publish.className = "publish-version";
+      publish.textContent = variant === "original"
+        ? "Publish Original to YouTube"
+        : "Publish Vertical Short to YouTube";
+      publish.disabled = variantStatus === "approved" ||
+        variantStatus === "uploading" || clip.status === "skipped";
+
+
+      if (variantStatus === "approved") {
+        publish.textContent = variant === "original"
+          ? "Original Published"
+          : "Vertical Short Published";
+      } else if (variantStatus === "uploading") {
+        publish.textContent = "Publishing…";
+      }
+
+
+      const versionState = document.createElement("div");
+      versionState.className = "version-state";
+      versionState.textContent = variantStatus.toUpperCase();
+
+
+      const publishedUrl = variant === "original"
+        ? clip.originalVideoUrl
+        : clip.shortVideoUrl;
+
+
+      version.append(versionTitle,video,download,publish,versionState);
+
+
+      if (publishedUrl) {
+        const link = document.createElement("a");
+        link.className = "result-link";
+        link.href = publishedUrl;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Open private YouTube video";
+        version.append(link);
+      }
+
+
+      publish.onclick = () => {
+        handleClip(job.id,i,"approve",variant,publish,versionState,card);
+      };
+
+
+      versions.append(version);
+    }
+
+
     const state = document.createElement("div");
     state.className = "state";
     state.textContent = clip.status.toUpperCase();
+
+
     const actions = document.createElement("div");
     actions.className = "actions";
-    if (clip.status === "pending" || clip.status === "failed") {
-      const approve = document.createElement("button");
-      approve.className = "approve";
-      approve.textContent = "Approve & upload";
-      approve.onclick = () => handleClip(job.id,i,"approve",approve,state);
+
+
+    const canSkip = clip.status !== "skipped" &&
+      !["approved","uploading"].includes(clip.originalStatus || "pending") &&
+      !["approved","uploading"].includes(clip.shortStatus || "pending");
+
+
+    if (canSkip) {
       const skip = document.createElement("button");
       skip.className = "skip";
       skip.textContent = "Skip";
-      skip.onclick = () => handleClip(job.id,i,"skip",skip,state);
-      actions.append(approve,skip);
-    } else if (clip.videoUrl) {
-      const link = document.createElement("a");
-      link.className = "result-link";
-      link.href = clip.videoUrl;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "Open private YouTube video";
-      actions.append(link);
+      skip.onclick = () => handleClip(job.id,i,"skip","original",skip,state,card);
+      actions.append(skip);
     }
-    body.append(title,reason,actions,state);
-    card.append(video,body);
+
+
+    body.append(title,reason,versions,actions,state);
+    card.append(body);
     $("clipCards").append(card);
   }
 }
 
 
-async function handleClip(jobId,index,action,button,state) {
+
+
+async function handleClip(jobId,index,action,variant,button,state,card) {
   button.disabled = true;
-  state.textContent = action === "approve" ? "UPLOADING PRIVATELY…" : "SKIPPING…";
+  const originalText = button.textContent;
+
+
+  state.textContent = action === "approve"
+    ? `UPLOADING ${variant.toUpperCase()} PRIVATELY…`
+    : "SKIPPING…";
+
+
   try {
-    const data = await api(`/api/jobs/${jobId}/highlights/${index}/${action}`,{method:"POST"});
+    const options = {method:"POST"};
     if (action === "approve") {
-      state.textContent = "APPROVED · PRIVATE ON YOUTUBE";
+      options.headers = {"Content-Type":"application/json"};
+      options.body = JSON.stringify({variant});
+    }
+
+
+    const data = await api(`/api/jobs/${jobId}/highlights/${index}/${action}`,options);
+
+
+    if (action === "approve") {
+      button.textContent = variant === "original"
+        ? "Original Published"
+        : "Vertical Short Published";
+      state.textContent = "PUBLISHED · PRIVATE ON YOUTUBE";
+
+
       const link = document.createElement("a");
       link.className = "result-link";
       link.href = data.videoUrl;
@@ -499,11 +659,15 @@ async function handleClip(jobId,index,action,button,state) {
       button.parentElement.append(link);
     } else {
       state.textContent = "SKIPPED";
-      button.parentElement.innerHTML = "";
+      card.querySelectorAll(".publish-version").forEach(publish => {
+        publish.disabled = true;
+      });
+      button.textContent = "Skipped";
     }
   } catch(err) {
     state.textContent = "FAILED: " + err.message;
     button.disabled = false;
+    if (action === "approve") button.textContent = originalText;
   }
 }
 </script>

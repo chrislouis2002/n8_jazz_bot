@@ -13,6 +13,10 @@ export const WEB_CHUNK_SIZE = 16 * 1024 * 1024;
 
 export interface WebHighlight extends PreparedHighlight {
     status: "pending" | "uploading" | "approved" | "skipped" | "failed";
+    originalStatus: "pending" | "uploading" | "approved" | "failed";
+    shortStatus: "pending" | "uploading" | "approved" | "failed";
+    originalVideoUrl?: string;
+    shortVideoUrl?: string;
     videoUrl?: string;
     error?: string;
 }
@@ -83,6 +87,8 @@ async function processFile(job: WebJob, filePath: string): Promise<void> {
         job.highlights = highlights.map((highlight) => ({
             ...highlight,
             status: "pending" as const,
+            originalStatus: "pending" as const,
+            shortStatus: "pending" as const,
         }));
 
 
@@ -129,25 +135,41 @@ export function startWebLinkJob(userId: string, url: string): WebJob {
 export async function approveWebHighlight(
     userId: string,
     jobId: string,
-    index: number
+    index: number,
+    variant: "original" | "short" = "original"
 ): Promise<string> {
     const job = jobs.get(jobId);
     if (job?.userId !== userId) {
         throw new Error("Job not found");
     }
-    const highlight = job?.highlights[index];
+    const highlight = job.highlights[index];
 
 
-    if (!job || !highlight) {
+    if (!highlight) {
         throw new Error("Highlight not found");
     }
 
 
-    if (highlight.status !== "pending" && highlight.status !== "failed") {
-        throw new Error("This highlight has already been handled");
+    const variantStatus = variant === "original"
+        ? highlight.originalStatus
+        : highlight.shortStatus;
+
+
+    if (variantStatus !== "pending" && variantStatus !== "failed") {
+        throw new Error(`The ${variant} version has already been handled`);
     }
 
 
+    if (highlight.status === "skipped") {
+        throw new Error("This highlight has been skipped");
+    }
+
+
+    if (variant === "original") {
+        highlight.originalStatus = "uploading";
+    } else {
+        highlight.shortStatus = "uploading";
+    }
     highlight.status = "uploading";
     delete highlight.error;
 
@@ -155,21 +177,44 @@ export async function approveWebHighlight(
     try {
         const result = await uploadToYouTubeForUser(
             userId,
-            highlight.filePath,
+            variant === "original" ? highlight.originalFilePath : highlight.filePath,
             highlight.title,
-            `AI-selected video highlight.\n\n${highlight.reason}`
+            `AI-selected video highlight.\\n\\n${highlight.reason}`
         );
 
 
-        highlight.status = "approved";
-        highlight.videoUrl = result.videoUrl;
+        if (variant === "original") {
+            highlight.originalStatus = "approved";
+            highlight.originalVideoUrl = result.videoUrl;
+        } else {
+            highlight.shortStatus = "approved";
+            highlight.shortVideoUrl = result.videoUrl;
+        }
+
+
+        highlight.status = "pending";
+        if (
+            highlight.originalStatus === "approved" &&
+            highlight.shortStatus === "approved"
+        ) {
+            highlight.status = "approved";
+        }
+
+
         return result.videoUrl;
     } catch (error) {
-        highlight.status = "failed";
+        if (variant === "original") {
+            highlight.originalStatus = "failed";
+        } else {
+            highlight.shortStatus = "failed";
+        }
+        highlight.status = "pending";
         highlight.error = error instanceof Error ? error.message : String(error);
         throw error;
     }
 }
+
+
 
 
 export function skipWebHighlight(userId: string, jobId: string, index: number): void {
@@ -177,21 +222,29 @@ export function skipWebHighlight(userId: string, jobId: string, index: number): 
     if (job?.userId !== userId) {
         throw new Error("Job not found");
     }
-    const highlight = job?.highlights[index];
+    const highlight = job.highlights[index];
 
 
-    if (!job || !highlight) {
+    if (!highlight) {
         throw new Error("Highlight not found");
     }
 
 
-    if (highlight.status !== "pending" && highlight.status !== "failed") {
-        throw new Error("This highlight has already been handled");
+    if (
+        highlight.status === "uploading" ||
+        highlight.originalStatus === "uploading" ||
+        highlight.shortStatus === "uploading" ||
+        highlight.originalStatus === "approved" ||
+        highlight.shortStatus === "approved"
+    ) {
+        throw new Error("This highlight cannot be skipped after publishing has started");
     }
 
 
     highlight.status = "skipped";
 }
+
+
 
 
 export async function createWebUpload(
@@ -372,9 +425,16 @@ export async function finishWebUpload(userId: string, uploadId: string): Promise
 export function getWebHighlightPath(
     userId: string,
     jobId: string,
-    index: number
+    index: number,
+    variant: "original" | "short" = "short"
 ): string | undefined {
     const job = jobs.get(jobId);
     if (!job || job.userId !== userId) return undefined;
-    return job.highlights[index]?.filePath;
+
+
+    const highlight = job.highlights[index];
+    if (!highlight) return undefined;
+
+
+    return variant === "original" ? highlight.originalFilePath : highlight.filePath;
 }

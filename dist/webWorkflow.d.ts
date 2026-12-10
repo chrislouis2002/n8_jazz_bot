@@ -2,6 +2,10 @@ import { type PreparedHighlight } from "./highlightUploadPipeline";
 export declare const WEB_CHUNK_SIZE: number;
 export interface WebHighlight extends PreparedHighlight {
     status: "pending" | "uploading" | "approved" | "skipped" | "failed";
+    originalStatus: "pending" | "uploading" | "approved" | "failed";
+    shortStatus: "pending" | "uploading" | "approved" | "failed";
+    originalVideoUrl?: string;
+    shortVideoUrl?: string;
     videoUrl?: string;
     error?: string;
 }
@@ -18,7 +22,7 @@ export declare function getWebJob(userId: string, id: string): WebJob | undefine
 export declare function createWebJob(userId: string, sourceName: string): WebJob;
 export declare function startWebFileJob(userId: string, filePath: string, sourceName: string): WebJob;
 export declare function startWebLinkJob(userId: string, url: string): WebJob;
-export declare function approveWebHighlight(userId: string, jobId: string, index: number): Promise<string>;
+export declare function approveWebHighlight(userId: string, jobId: string, index: number, variant?: "original" | "short"): Promise<string>;
 export declare function skipWebHighlight(userId: string, jobId: string, index: number): void;
 export declare function createWebUpload(userId: string, filename: string, totalBytes: number): Promise<{
     id: string;
@@ -26,5 +30,5 @@ export declare function createWebUpload(userId: string, filename: string, totalB
 }>;
 export declare function saveWebUploadChunk(userId: string, uploadId: string, part: number, data: Buffer): Promise<void>;
 export declare function finishWebUpload(userId: string, uploadId: string): Promise<string>;
-export declare function getWebHighlightPath(userId: string, jobId: string, index: number): string | undefined;
+export declare function getWebHighlightPath(userId: string, jobId: string, index: number, variant?: "original" | "short"): string | undefined;
 //# sourceMappingURL=webWorkflow.d.ts.map

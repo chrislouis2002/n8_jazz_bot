@@ -353,19 +353,25 @@ export async function detectHighlights(
 
 
     try {
-        return await detectGeminiHighlights(videoPath, durationSeconds);
+        const geminiHighlights = await detectGeminiHighlights(videoPath, durationSeconds);
+
+
+        if (geminiHighlights.length > 0) {
+            return geminiHighlights;
+        }
+
+
+        console.warn("Gemini returned zero highlights. Switching to local FFmpeg fallback.");
     } catch (error) {
-        const message = error instanceof Error
-            ? error.message
-            : String(error);
+        const message = error instanceof Error ? error.message : String(error);
 
 
         console.warn(
             "Gemini detection unavailable. Switching to local FFmpeg fallback:",
             message
         );
-
-
-        return await detectLocalHighlights(videoPath, durationSeconds);
     }
+
+
+    return await detectLocalHighlights(videoPath, durationSeconds);
 }

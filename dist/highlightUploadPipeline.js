@@ -60,6 +60,7 @@ async function prepareHighlights(inputPath, durationSeconds) {
             title: highlight.suggestedTitle,
             reason: highlight.reason,
             filePath: formatted.filePath,
+            originalFilePath: highlight.filePath,
         });
         console.log("Highlight prepared:", formatted.filePath);
     }

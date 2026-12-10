@@ -487,7 +487,9 @@ app.get("/api/jobs/:id", requireWebSession, (req, res) => {
 // Preview an individual generated clip
 app.get("/api/jobs/:id/highlights/:index/video", requireWebSession, (req, res) => {
     const index = Number(req.params.index);
-    const filePath = (0, webWorkflow_1.getWebHighlightPath)(res.locals.user.id, String(req.params.id ?? ""), index);
+    const requestedVariant = req.query.variant;
+    const variant = requestedVariant === "original" ? "original" : "short";
+    const filePath = (0, webWorkflow_1.getWebHighlightPath)(res.locals.user.id, String(req.params.id ?? ""), index, variant);
     if (!filePath) {
         return res.status(404).json({ success: false, error: "Clip not found." });
     }
@@ -496,7 +498,14 @@ app.get("/api/jobs/:id/highlights/:index/video", requireWebSession, (req, res) =
 // Approve and privately upload a highlight to YouTube
 app.post("/api/jobs/:id/highlights/:index/approve", requireWebSession, async (req, res) => {
     try {
-        const videoUrl = await (0, webWorkflow_1.approveWebHighlight)(res.locals.user.id, String(req.params.id ?? ""), Number(req.params.index));
+        const requestedVariant = req.body?.variant;
+        if (requestedVariant !== "original" && requestedVariant !== "short") {
+            return res.status(400).json({
+                success: false,
+                error: "Choose either the original highlight or the vertical Short."
+            });
+        }
+        const videoUrl = await (0, webWorkflow_1.approveWebHighlight)(res.locals.user.id, String(req.params.id ?? ""), Number(req.params.index), requestedVariant);
         return res.json({ success: true, videoUrl });
     }
     catch (error) {
